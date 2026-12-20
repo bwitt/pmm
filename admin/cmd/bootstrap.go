@@ -185,7 +185,7 @@ func finishBootstrap(globalFlags *flags.GlobalFlags) {
 
 	// pmm-admin status command don't connect to PMM Server.
 	if commands.SetupClientsEnabled {
-		base.SetupClients(globalFlags)
+		base.SetupClients(ctx, globalFlags)
 	}
 
 	commands.CLICtx = ctx

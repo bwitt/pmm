@@ -107,7 +107,7 @@ func (cmd *AddProxySQLCommand) RunCmd() (commands.Result, error) {
 	customLabels := commands.ParseKeyValuePair(&cmd.CustomLabels)
 
 	if cmd.PMMAgentID == "" || cmd.NodeID == "" {
-		status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+		status, err := agentlocal.GetStatus(commands.CLICtx, agentlocal.DoNotRequestNetworkInfo)
 		if err != nil {
 			return nil, err
 		}

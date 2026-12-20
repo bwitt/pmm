@@ -70,7 +70,7 @@ func (cmd *AnnotationCommand) nodeName() (string, error) {
 }
 
 func (cmd *AnnotationCommand) getCurrentNode() (*nodes.GetNodeOKBody, error) {
-	status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+	status, err := agentlocal.GetStatus(CLICtx, agentlocal.DoNotRequestNetworkInfo)
 	if err != nil {
 		return nil, err
 	}
@@ -100,7 +100,7 @@ func (cmd *AnnotationCommand) serviceNames() ([]string, error) {
 }
 
 func (cmd *AnnotationCommand) getCurrentNodeAllServices() ([]string, error) {
-	status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+	status, err := agentlocal.GetStatus(CLICtx, agentlocal.DoNotRequestNetworkInfo)
 	if err != nil {
 		return nil, err
 	}

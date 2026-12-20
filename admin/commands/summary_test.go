@@ -16,8 +16,14 @@ package commands
 
 import (
 	"archive/zip"
+	"bytes"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -94,4 +100,36 @@ func TestSummary(t *testing.T) {
 
 		assert.True(t, hasPprofDir)
 	})
+}
+
+func TestAddClientDataAgentVersion(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/local/Status" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"agent_id": "pmm-agent-id", "agent_version": "3.12.0", "server_info": {"url": "https://127.0.0.1:443/"}}`))
+	}))
+	t.Cleanup(srv.Close)
+
+	_, portS, err := net.SplitHostPort(srv.Listener.Addr().String())
+	require.NoError(t, err)
+	port, err := strconv.ParseUint(portS, 10, 32)
+	require.NoError(t, err)
+	agentlocal.SetTransport(false, uint32(port))
+	t.Cleanup(func() { agentlocal.SetTransport(false, agentlocal.DefaultPMMAgentListenPort) })
+
+	var buf bytes.Buffer
+	zipW := zip.NewWriter(&buf)
+	addClientData(t.Context(), zipW)
+	require.NoError(t, zipW.Close())
+
+	zipR, err := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
+	require.NoError(t, err)
+	f, err := zipR.Open("client/pmm-agent-version.txt")
+	require.NoError(t, err)
+	b, err := io.ReadAll(f)
+	require.NoError(t, err)
+	assert.Equal(t, "3.12.0\n", string(b))
 }

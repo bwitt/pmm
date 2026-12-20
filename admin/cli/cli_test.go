@@ -175,7 +175,7 @@ func TestChangeAgentAgainstMismatchedCertificate(t *testing.T) {
 
 	t.Run("without --server-insecure-tls", func(t *testing.T) {
 		opts := &flags.GlobalFlags{ServerURL: cloneURL(t, serverURL)} //nolint:exhaustruct
-		base.SetupClients(opts)
+		base.SetupClients(t.Context(), opts)
 		redirectToTestServer(t, srv)
 
 		cmd := &inventory.ChangeAgentPostgresExporterCommand{AgentID: agentID} //nolint:exhaustruct
@@ -197,7 +197,7 @@ func TestChangeAgentAgainstMismatchedCertificate(t *testing.T) {
 			ServerURL:               cloneURL(t, serverURL),
 			SkipTLSCertificateCheck: true,
 		}
-		base.SetupClients(opts)
+		base.SetupClients(t.Context(), opts)
 		redirectToTestServer(t, srv)
 
 		cmd := &inventory.ChangeAgentPostgresExporterCommand{AgentID: agentID} //nolint:exhaustruct

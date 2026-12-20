@@ -84,7 +84,7 @@ func (cmd *AddHAProxyCommand) GetCredentials() error {
 
 // RunCmd runs the command for AddHAProxyCommand.
 func (cmd *AddHAProxyCommand) RunCmd() (commands.Result, error) {
-	isSupported, err := helpers.IsHAProxySupported()
+	isSupported, err := helpers.IsHAProxySupported(commands.CLICtx)
 	if !isSupported {
 		return nil, err
 	}
@@ -92,7 +92,7 @@ func (cmd *AddHAProxyCommand) RunCmd() (commands.Result, error) {
 	customLabels := commands.ParseKeyValuePair(&cmd.CustomLabels)
 
 	if cmd.NodeID == "" {
-		status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+		status, err := agentlocal.GetStatus(commands.CLICtx, agentlocal.DoNotRequestNetworkInfo)
 		if err != nil {
 			return nil, err
 		}

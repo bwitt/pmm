@@ -125,7 +125,7 @@ func (cmd *AddValkeyCommand) RunCmd() (commands.Result, error) {
 	}
 
 	if cmd.PMMAgentID == "" || cmd.NodeID == "" {
-		status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+		status, err := agentlocal.GetStatus(commands.CLICtx, agentlocal.DoNotRequestNetworkInfo)
 		if err != nil {
 			return nil, err
 		}

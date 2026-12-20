@@ -25,7 +25,6 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"os/exec"
 	"path"
 	"strconv"
 	"strings"
@@ -140,14 +139,7 @@ func addClientData(ctx context.Context, zipW *zip.Writer) {
 	now := time.Now()
 	addData(zipW, "client/status.json", now, bytes.NewReader(b))
 
-	// FIXME get it via pmm-agent's API - it is _not_ a good idea to use exec there
-	// golangci-lint should continue complain about it until it is fixed
-	b, err = exec.Command("pmm-agent", "--version").CombinedOutput()
-	if err != nil {
-		logrus.Debugf("%s", err)
-		b = []byte(err.Error())
-	}
-	addData(zipW, "client/pmm-agent-version.txt", now, bytes.NewReader(b))
+	addData(zipW, "client/pmm-agent-version.txt", now, strings.NewReader(status.AgentVersion+"\n"))
 
 	addData(zipW, "client/pmm-admin-version.txt", now, bytes.NewReader([]byte(version.FullInfo())))
 
@@ -316,7 +308,7 @@ func addPprofData(ctx context.Context, zipW *zip.Writer, skipServer bool, global
 		"client/pprof/pmm-agent": fmt.Sprintf("http://%s/debug/pprof", host),
 	}
 
-	isRunOnPmmServer, _ := helpers.IsOnPmmServer()
+	isRunOnPmmServer, _ := helpers.IsOnPmmServer(ctx)
 
 	if !skipServer && isRunOnPmmServer {
 		sources["server/pprof/qan-api2"] = fmt.Sprintf("http://%s/debug/pprof", net.JoinHostPort(agentlocal.Localhost, "9933"))

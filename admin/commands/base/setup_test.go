@@ -300,7 +300,7 @@ func TestSetupClientsServerURL(t *testing.T) {
 				SkipTLSCertificateCheck: tc.insecureTLS,
 			}
 
-			SetupClients(globals)
+			SetupClients(t.Context(), globals)
 
 			transport := serverTransport(t)
 			require.NotNil(t, transport.TLSClientConfig)
@@ -333,7 +333,7 @@ func TestSetupClientsAddsTrailingPath(t *testing.T) {
 	clienttest.RestoreDefaults(t)
 
 	globals := &flags.GlobalFlags{ServerURL: u, SkipTLSCertificateCheck: true} //nolint:exhaustruct
-	SetupClients(globals)
+	SetupClients(t.Context(), globals)
 
 	assert.Equal(t, "/", globals.ServerURL.Path)
 }
@@ -352,7 +352,7 @@ func TestSetupClientsClonesTransport(t *testing.T) {
 	require.NoError(t, err)
 
 	globals := &flags.GlobalFlags{ServerURL: u, SkipTLSCertificateCheck: true} //nolint:exhaustruct
-	SetupClients(globals)
+	SetupClients(t.Context(), globals)
 
 	assert.NotSame(t, def, serverTransport(t), "SetupClients must configure a clone of http.DefaultTransport")
 

@@ -113,7 +113,7 @@ func (cmd *StatusCommand) RunCmd() (Result, error) {
 	var err error
 
 	for {
-		status, err = agentlocal.GetStatus(agentlocal.RequestNetworkInfo)
+		status, err = agentlocal.GetStatus(CLICtx, agentlocal.RequestNetworkInfo)
 		if err == nil {
 			break
 		}

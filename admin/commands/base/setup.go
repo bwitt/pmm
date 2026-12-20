@@ -16,6 +16,7 @@
 package base
 
 import (
+	"context"
 	"errors"
 	"net/url"
 	"regexp"
@@ -148,10 +149,10 @@ func applyAgentServerParams(globalFlags *flags.GlobalFlags, status *agentlocal.S
 }
 
 // SetupClients configures local and PMM Server API clients.
-func SetupClients(globalFlags *flags.GlobalFlags) {
+func SetupClients(ctx context.Context, globalFlags *flags.GlobalFlags) {
 	//nolint:nestif
 	if globalFlags.ServerURL == nil || globalFlags.ServerURL.String() == "" {
-		status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+		status, err := agentlocal.GetStatus(ctx, agentlocal.DoNotRequestNetworkInfo)
 		if err != nil {
 			if err == agentlocal.ErrNotSetUp { //nolint:errorlint
 				logrus.Fatalf("Failed to get PMM Server parameters from local pmm-agent: %s.\n"+

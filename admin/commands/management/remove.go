@@ -56,7 +56,7 @@ func (cmd *RemoveCommand) RunCmd() (commands.Result, error) {
 		// Automatic service lookup during removal
 		//
 		// Remove the service automatically as long as it's the only service registered
-		status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+		status, err := agentlocal.GetStatus(commands.CLICtx, agentlocal.DoNotRequestNetworkInfo)
 		if err != nil {
 			return nil, err
 		}

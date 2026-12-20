@@ -241,7 +241,7 @@ func (f *UpdateCommonFlags) target(name string, serviceType string) (string, err
 		return name, nil
 	}
 
-	status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+	status, err := agentlocal.GetStatus(commands.CLICtx, agentlocal.DoNotRequestNetworkInfo)
 	if err != nil {
 		return "", err
 	}

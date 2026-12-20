@@ -54,7 +54,7 @@ type AddServiceHAProxyCommand struct {
 
 // RunCmd executes the AddServiceHAProxyCommand and returns the result.
 func (cmd *AddServiceHAProxyCommand) RunCmd() (commands.Result, error) {
-	isSupported, err := helpers.IsHAProxySupported()
+	isSupported, err := helpers.IsHAProxySupported(commands.CLICtx)
 	if !isSupported {
 		return nil, err
 	}

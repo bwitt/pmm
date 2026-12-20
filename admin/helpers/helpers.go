@@ -16,6 +16,7 @@
 package helpers
 
 import (
+	"context"
 	"errors"
 	"fmt"
 
@@ -32,8 +33,8 @@ const (
 )
 
 // ServerVersionLessThan return if provided version is lower than server version.
-func ServerVersionLessThan(currentVersion string) (bool, error) {
-	status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+func ServerVersionLessThan(ctx context.Context, currentVersion string) (bool, error) {
+	status, err := agentlocal.GetStatus(ctx, agentlocal.DoNotRequestNetworkInfo)
 	if err != nil {
 		return false, err
 	}
@@ -54,9 +55,9 @@ func ServerVersionLessThan(currentVersion string) (bool, error) {
 }
 
 // IsHAProxySupported return if is HAProxy supported on running PMM server.
-func IsHAProxySupported() (bool, error) {
+func IsHAProxySupported(ctx context.Context) (bool, error) {
 	minVersion := haProxyMinPMMServerVersion
-	lessThanMinVersion, err := ServerVersionLessThan(minVersion)
+	lessThanMinVersion, err := ServerVersionLessThan(ctx, minVersion)
 	if err != nil {
 		return false, err
 	}
@@ -85,8 +86,8 @@ func GetNodeName(node *nodes.GetNodeOKBody) (string, error) {
 }
 
 // IsOnPmmServer returns true if pmm-admin is running on pmm-server.
-func IsOnPmmServer() (bool, error) {
-	status, err := agentlocal.GetStatus(agentlocal.DoNotRequestNetworkInfo)
+func IsOnPmmServer(ctx context.Context) (bool, error) {
+	status, err := agentlocal.GetStatus(ctx, agentlocal.DoNotRequestNetworkInfo)
 	if err != nil {
 		return false, fmt.Errorf("can't get local pmm-agent status: %w", err)
 	}
